@@ -1,0 +1,67 @@
+---
+import Base from './Base.astro';
+import { getDocsNav, flattenNav } from '../lib/docs-nav';
+
+interface Props {
+  title: string;
+  description: string;
+  slug: string;
+}
+
+const { title, description, slug } = Astro.props;
+
+const nav = await getDocsNav();
+const flat = flattenNav(nav);
+const index = flat.findIndex((item) => item.slug === slug);
+const prev = index > 0 ? flat[index - 1] : undefined;
+const next = index >= 0 && index < flat.length - 1 ? flat[index + 1] : undefined;
+---
+
+<Base title={`${title} · NoteFast 文档`} description={description}>
+  <div class="container docs-layout">
+    <aside class="docs-sidebar">
+      {
+        nav.map((group) => (
+          <div>
+            <div class="group-label">{group.label}</div>
+            {group.items.map((item) => (
+              <a
+                href={`/docs/${item.slug}`}
+                aria-current={item.slug === slug ? 'page' : undefined}
+              >
+                {item.title}
+              </a>
+            ))}
+          </div>
+        ))
+      }
+    </aside>
+
+    <article class="docs-content">
+      <h1>{title}</h1>
+      <p class="docs-lede">{description}</p>
+      <div class="prose">
+        <slot />
+      </div>
+
+      <nav class="docs-pager">
+        {
+          prev && (
+            <a class="prev" href={`/docs/${prev.slug}`}>
+              <span class="pager-label">上一篇</span>
+              <span class="pager-title">{prev.title}</span>
+            </a>
+          )
+        }
+        {
+          next && (
+            <a class="next" href={`/docs/${next.slug}`}>
+              <span class="pager-label">下一篇</span>
+              <span class="pager-title">{next.title}</span>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+  </div>
+</Base>

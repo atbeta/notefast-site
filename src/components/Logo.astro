@@ -1,0 +1,23 @@
+---
+// Logo.astro — 应用 favicon 的品牌化变体
+interface Props {
+  size?: number;
+}
+const { size = 22 } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 32 32"
+  fill="none"
+  width={size}
+  height={size}
+  aria-hidden="true"
+>
+  <rect width="32" height="32" rx="8" fill="rgb(var(--primary))"></rect>
+  <path
+    d="M8 10h16M8 16h12M8 22h10"
+    stroke="#fff"
+    stroke-width="2.5"
+    stroke-linecap="round"></path>
+</svg>

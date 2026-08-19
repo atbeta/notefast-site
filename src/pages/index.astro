@@ -1,0 +1,264 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="NoteFast — AI 原生的自托管知识库">
+  <!-- ───────── Hero ───────── -->
+  <section class="hero container">
+    <div class="hero-kicker">
+      <span class="dot"></span>
+      自托管 · 本地优先 · AI 原生
+    </div>
+    <h1>写下的每一条笔记，<br /><em>自动被索引、连接、检索。</em></h1>
+    <p class="hero-sub">
+      NoteFast 是一个 AI 原生的 Markdown 知识库。全文与语义双重索引、自动建立笔记间的关联、
+      带引用的 RAG 对话、实体知识图谱——全部跑在你自己的机器上，数据只是一个 SQLite 文件。
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-ink" href="https://github.com/atbeta/notefast/releases" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载桌面端
+      </a>
+      <a class="btn btn-outline" href="/docs/getting-started">阅读文档</a>
+      <a class="btn btn-outline" href="https://github.com/atbeta/notefast" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <!-- ───────── 产品一瞥 ───────── -->
+  <section class="glimpse container">
+    <div class="glimpse-frame">
+      <div class="glimpse-titlebar"><span></span><span></span><span></span></div>
+      <div class="glimpse-body">
+        <div class="glimpse-side">
+          <div class="side-search">搜索 <kbd>⌘K</kbd></div>
+          <div class="side-label">笔记</div>
+          <div class="side-item active">所有文档</div>
+          <div class="side-item">新建</div>
+          <div class="side-item">收集箱</div>
+          <div class="side-item">归档</div>
+          <div class="side-item">回收站</div>
+          <div class="side-label">关系</div>
+          <div class="side-item">实体</div>
+          <div class="side-item">图谱</div>
+          <div class="side-label">智能视图</div>
+          <div class="side-item">最近 7 天更新</div>
+          <div class="side-item">未加标签</div>
+        </div>
+        <div class="glimpse-main">
+          <div class="glimpse-main-head">所有文档 <span>53</span></div>
+          <div class="glimpse-tags">
+            <span>autolink</span><span>mcp</span><span>sqlite</span><span>图谱</span><span>备份</span><span>检索</span><span>编辑器</span>
+          </div>
+          <div class="glimpse-row"><span class="row-title">AutoLink 与实体图谱</span><span class="row-tag">autolink</span><span class="row-time">10 小时前</span></div>
+          <div class="glimpse-row"><span class="row-title">MCP 服务器接入</span><span class="row-tag">mcp</span><span class="row-time">11 小时前</span></div>
+          <div class="glimpse-row"><span class="row-title">SQLite 向量索引实践</span><span class="row-tag">sqlite</span><span class="row-time">1 天前</span></div>
+          <div class="glimpse-row"><span class="row-title">检索评测体系</span><span class="row-tag">检索</span><span class="row-time">1 天前</span></div>
+          <div class="glimpse-row"><span class="row-title">S3 备份与恢复</span><span class="row-tag">备份</span><span class="row-time">2026/8/8</span></div>
+          <div class="glimpse-row"><span class="row-title">CodeMirror 编辑器改造</span><span class="row-tag">编辑器</span><span class="row-time">2026/8/6</span></div>
+          <div class="glimpse-row"><span class="row-title">阅读排版体系</span><span class="row-time">2026/8/4</span></div>
+        </div>
+        <div class="glimpse-ai">
+          <div class="ai-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+            AI 助手 <span class="ai-tab">知识库</span>
+          </div>
+          <div class="ai-q">NoteFast 精准检索的原理是什么</div>
+          <div class="ai-msg">
+            检索是混合检索 + RRF 融合 + 可选重排序：FTS5 词法、LIKE、向量语义、实体/标题四路并行召回 <b>[1][3][5]</b>，RRF 融合后交由 reranker 精排 <b>[1]</b>。
+          </div>
+          <div class="ai-chips"><span>整理收集箱</span><span>归档建议</span><span>周期回顾</span></div>
+          <div class="ai-input">
+            向知识库提问…
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 三支柱 ───────── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">设计原则</div>
+        <h2 class="section-title">克制的外表，激进的内核</h2>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+            数据在你手里
+          </h3>
+          <p>
+            所有内容存放在 data/ 下的单个 SQLite 文件中。没有外部数据库，没有供应商锁定，
+            向量只是可随时重建的二级索引。备份就是复制一个文件。
+          </p>
+        </div>
+        <div class="pillar">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+            AI 是一等公民
+          </h3>
+          <p>
+            检索、对话、自动建链、写作辅助全部内置在核心中，并通过 MCP 对外暴露——
+            外部 Agent 与内置界面拥有完全相同的能力。
+          </p>
+        </div>
+        <div class="pillar">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            开放的契约
+          </h3>
+          <p>
+            一切能力 API 优先：稳定的 REST 接口、带 frontmatter 的 Markdown 导出、
+            经过验证的备份与恢复路径。你可以随时带着数据离开。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 功能全景 ───────── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">功能全景</div>
+        <h2 class="section-title">从写下第一个字，到连成一张网</h2>
+        <p class="section-desc">
+          写完即索引，索引即关联。NoteFast 在你写作的同时，把每一条笔记织进可检索、可对话、可视化的知识网络。
+        </p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-cell">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            混合检索
+          </h3>
+          <p>FTS5 词法、语义向量、标题、实体、图谱上下文五路召回，RRF 融合，可选重排序模型。</p>
+        </div>
+        <div class="feature-cell">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            带引用的 RAG 对话
+          </h3>
+          <p>与你的整个知识库对话，回答逐条标注出处。Agent 循环让 AI 自己检索、阅读、提出修改。</p>
+        </div>
+        <div class="feature-cell">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            AutoLink 自动建链
+          </h3>
+          <p>每次写入后自动抽取概念，高置信匹配即刻建立笔记间引用——知识网络自己生长。</p>
+        </div>
+        <div class="feature-cell">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            实体知识图谱
+          </h3>
+          <p>自动抽取概念、人物、工具、文档实体，力导向共现图谱，别名词典规整与查询扩展。</p>
+        </div>
+        <div class="feature-cell">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            AI 写作
+          </h3>
+          <p>Ghost-text 续写（⌘Enter 唤起，Tab 接受）、选区改写、标题建议。模型供应商自由切换。</p>
+        </div>
+        <div class="feature-cell">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            混合编辑器
+          </h3>
+          <p>CodeMirror 驱动的 Typora 式体验：图片、表格、LaTeX、Mermaid 实时预览，块级文档树。</p>
+        </div>
+        <div class="feature-cell">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            多端同步与备份
+          </h3>
+          <p>基于你自己的对象存储（S3 / WebDAV）点对点同步，无中心服务器；另有数据库快照级灾备。</p>
+        </div>
+        <div class="feature-cell">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.42 0l8.58-8.58a1 1 0 0 0 0-1.42Z"/><circle cx="7" cy="7" r="1.5"/></svg>
+            标签与智能视图
+          </h3>
+          <p>标签 AND/OR 过滤、可固定的智能视图，配合收集箱 / 归档 / 回收站的生命周期管理。</p>
+        </div>
+        <div class="feature-cell">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            分享与导出
+          </h3>
+          <p>单篇文档可生成只读公开链接（可设过期）；全库随时导出为带 frontmatter 的 Markdown。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── MCP ───────── -->
+  <section class="section">
+    <div class="container split">
+      <div>
+        <div class="section-eyebrow">MCP 集成</div>
+        <h2 class="section-title">让外部 Agent 直接读写你的知识库</h2>
+        <p class="section-desc">
+          Claude Desktop、Cursor 或任何 MCP 客户端，接上同一台本地引擎即可获得完整能力：
+          检索、语义搜索、读写文档、分块导入、分享、对话——二十余个工具，与内置界面同源。
+        </p>
+        <p style="margin-top:1.5rem">
+          <a class="btn btn-outline" href="/docs/mcp">查看集成指南</a>
+        </p>
+      </div>
+      <div>
+        <pre><code>{`{
+  "mcpServers": {
+    "notefast": {
+      "url": "http://localhost:3140/mcp",
+      "headers": {
+        "Authorization": "Bearer nf_your-secret-token"
+      }
+    }
+  }
+}`}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 下载 ───────── -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-eyebrow">开始使用</div>
+        <h2 class="section-title">三种方式，随你所选</h2>
+        <p class="section-desc">桌面端开箱即用，Docker 一条命令自托管，源码完全开放。</p>
+      </div>
+      <div class="download-grid">
+        <div class="download-card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            macOS
+          </h3>
+          <p>签名并公证的 DMG，内嵌本地引擎，零运行时依赖。数据保存在用户目录，无需账号。</p>
+          <a class="btn btn-ink" href="https://github.com/atbeta/notefast/releases" target="_blank" rel="noopener">下载 DMG</a>
+        </div>
+        <div class="download-card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Windows
+          </h3>
+          <p>Tauri 构建的 NSIS 安装包，或免安装便携 zip——整个文件夹即你的便携知识库。</p>
+          <a class="btn btn-ink" href="https://github.com/atbeta/notefast/releases" target="_blank" rel="noopener">下载安装包</a>
+        </div>
+        <div class="download-card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12.5c0 .83-.67 1.5-1.5 1.5H14l-2 2-2-2H3.5c-.83 0-1.5-.67-1.5-1.5S2.67 11 3.5 11h17c.83 0 1.5.67 1.5 1.5z"/><path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M7 8h.01M11 8h.01"/></svg>
+            Docker 自托管
+          </h3>
+          <p>单容器部署到任意服务器，局域网与公网皆可。设置密码与令牌后即可安全暴露。</p>
+          <a class="btn btn-outline" href="/docs/getting-started#docker-自托管">查看部署文档</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
