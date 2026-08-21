@@ -62,5 +62,5 @@ bun test              # 800+ 测试
 ## 下一步
 
 - 配置 AI 供应商，体验[检索、对话与自动建链](/docs/ai)
-- 把知识库 [暴露给 Claude Desktop / Cursor](/docs/mcp)
+- 把知识库 [暴露给 OpenCode 等外部 Agent](/docs/mcp)
 - 上线前阅读[部署与安全](/docs/deployment)

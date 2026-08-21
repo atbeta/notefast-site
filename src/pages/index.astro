@@ -203,7 +203,7 @@ import Base from '../layouts/Base.astro';
         <div class="section-eyebrow">MCP 集成</div>
         <h2 class="section-title">让外部 Agent 直接读写你的知识库</h2>
         <p class="section-desc">
-          Claude Desktop、Cursor 或任何 MCP 客户端，接上同一台本地引擎即可获得完整能力：
+          OpenCode 或任何 MCP 客户端，接上同一台本地引擎即可获得完整能力：
           检索、语义搜索、读写文档、分块导入、分享、对话——二十余个工具，与内置界面同源。
         </p>
         <p style="margin-top:1.5rem">
@@ -212,8 +212,10 @@ import Base from '../layouts/Base.astro';
       </div>
       <div>
         <pre><code>{`{
-  "mcpServers": {
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
     "notefast": {
+      "type": "remote",
       "url": "http://localhost:3140/mcp",
       "headers": {
         "Authorization": "Bearer nf_your-secret-token"
