@@ -2,7 +2,7 @@
 title: 配置
 description: AI 模型、图床上传等运行时配置——全部在设置页完成，落盘在 data/ 目录，无需改环境变量。
 group: 使用
-order: 5
+order: 8
 ---
 
 NoteFast 的运行时配置都在 Web 设置页完成，落盘在 `data/` 目录下的 JSON 文件，无需改环境变量。
@@ -38,7 +38,20 @@ NoteFast 的运行时配置都在 Web 设置页完成，落盘在 `data/` 目录
 
 上传失败静默降级本地——不阻塞编辑、不丢图。配置落盘在 `data/image-upload.config.json`。
 
-## 其他
+## Markdown 影子副本
 
-- 同步与备份：见[同步与备份](/docs/sync-backup)
-- 鉴权与环境变量：见[部署与安全](/docs/deployment)
+**设置 → 通用与外观**。把文档实时投影为普通 `.md` 文件到 `data/markdown/`（按首标签分目录），供访达 / 资源管理器直接浏览。单向副本——改这些文件不会写回笔记。详见[数据目录](/docs/data-directory)。
+
+## 其他设置入口
+
+| 设置页 | 内容 | 文档 |
+|---|---|---|
+| 通用与外观 | 主题、语言、数据目录、影子副本 | [数据目录](/docs/data-directory) |
+| AI 能力与模型 | 三槽位模型、向量重建、AutoLink 阈值 | [AI 能力](/docs/ai) |
+| 实体词典 | 标准名 ↔ 别名校准 | [实体词典](/docs/term-dict) |
+| 备份与归档 | 数据库备份、多端同步、Markdown 归档 | [备份与恢复](/docs/backup-restore) / [同步](/docs/sync) |
+| API 与外部接入 | 可撤销 API 令牌（权限最小化）、MCP 配置示例 | [MCP 集成](/docs/mcp) |
+| 账户安全 | 登录事件审计（设备 / IP / 时间） | — |
+| 维护 | 数据库健康、应用日志、手动维护 / VACUUM | [维护](/docs/maintenance) |
+
+- 鉴权与环境变量不在设置页——见[部署与安全](/docs/deployment)

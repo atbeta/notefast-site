@@ -13,7 +13,7 @@ export interface DocNavGroup {
 }
 
 /** 按 group + order 生成文档侧栏导航（构建期调用一次） */
-const GROUP_ORDER = ['入门', '使用', '集成'];
+const GROUP_ORDER = ['入门', '使用', '集成', '维护'];
 
 export async function getDocsNav(): Promise<DocNavGroup[]> {
   const docs = await getCollection('docs');

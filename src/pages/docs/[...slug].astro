@@ -11,9 +11,11 @@ export async function getStaticPaths() {
 }
 
 const { doc } = Astro.props;
-const { Content } = await render(doc);
+const { Content, headings } = await render(doc);
+// 只取 h2/h3 组建右侧目录；过滤掉容器 directive 标记行
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
-<Docs title={doc.data.title} description={doc.data.description} slug={doc.id}>
+<Docs title={doc.data.title} description={doc.data.description} slug={doc.id} toc={toc}>
   <Content />
 </Docs>

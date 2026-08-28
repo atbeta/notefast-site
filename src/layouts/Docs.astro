@@ -2,13 +2,20 @@
 import Base from './Base.astro';
 import { getDocsNav, flattenNav } from '../lib/docs-nav';
 
+interface TocItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
 interface Props {
   title: string;
   description: string;
   slug: string;
+  toc?: TocItem[];
 }
 
-const { title, description, slug } = Astro.props;
+const { title, description, slug, toc = [] } = Astro.props;
 
 const nav = await getDocsNav();
 const flat = flattenNav(nav);
@@ -18,7 +25,7 @@ const next = index >= 0 && index < flat.length - 1 ? flat[index + 1] : undefined
 ---
 
 <Base title={`${title} · NoteFast 文档`} description={description}>
-  <div class="container docs-layout">
+  <div class="container docs-layout docs-layout--toc">
     <aside class="docs-sidebar">
       {
         nav.map((group) => (
@@ -63,5 +70,34 @@ const next = index >= 0 && index < flat.length - 1 ? flat[index + 1] : undefined
         }
       </nav>
     </article>
+
+    {
+      toc.length > 1 && (
+        <aside class="docs-toc" aria-label="本页目录">
+          <div class="toc-label">本页</div>
+          <ul>
+            {toc.map((h) => (
+              <li class:list={[{ 'toc-h3': h.depth === 3 }]}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )
+    }
   </div>
+
+  <script>
+    // 标题锚点：hover 出现 # 链接；点击 TOC 平滑滚动
+    const headings = document.querySelectorAll('.prose h2, .prose h3');
+    headings.forEach((h) => {
+      if (!h.id) return;
+      const anchor = document.createElement('a');
+      anchor.href = `#${h.id}`;
+      anchor.className = 'heading-anchor';
+      anchor.setAttribute('aria-label', '链接到此节');
+      anchor.textContent = '#';
+      h.appendChild(anchor);
+    });
+  </script>
 </Base>

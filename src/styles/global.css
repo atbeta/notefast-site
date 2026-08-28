@@ -861,12 +861,137 @@ pre {
   padding-bottom: 5rem;
 }
 
+/* 三栏：侧栏 + 正文 + 本页目录（TOC 由布局条件渲染，缺省回落两栏） */
+.docs-layout--toc {
+  grid-template-columns: 15rem minmax(0, 1fr) 13rem;
+  gap: 3rem;
+}
+
+@media (max-width: 1200px) {
+  .docs-layout--toc {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+  .docs-toc {
+    display: none;
+  }
+}
+
 @media (max-width: 860px) {
-  .docs-layout {
+  .docs-layout,
+  .docs-layout--toc {
     grid-template-columns: 1fr;
     gap: 2rem;
     padding-top: 1.5rem;
   }
+}
+
+/* ── 右侧本页目录 ── */
+.docs-toc {
+  position: sticky;
+  top: 5rem;
+  align-self: start;
+  font-size: 12.5px;
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.docs-toc .toc-label {
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--muted-foreground));
+  margin-bottom: 0.6rem;
+}
+
+.docs-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid rgb(var(--border));
+}
+
+.docs-toc li a {
+  display: block;
+  padding: 0.28rem 0 0.28rem 0.9rem;
+  color: rgb(var(--muted-foreground));
+  border-left: 1px solid transparent;
+  margin-left: -1px;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.docs-toc li.toc-h3 a {
+  padding-left: 1.7rem;
+}
+
+.docs-toc li a:hover {
+  color: rgb(var(--foreground));
+}
+
+
+/* 代码块精致化 */
+.docs-content pre {
+  border: 1px solid rgb(var(--border));
+  box-shadow: var(--shadow-card);
+}
+
+.docs-content :not(pre) > code {
+  font-size: 12.5px;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+
+/* 表格行 hover */
+.docs-content .prose tbody tr {
+  transition: background-color var(--dur) var(--ease);
+}
+
+.docs-content .prose tbody tr:hover {
+  background: rgb(var(--muted) / 0.5);
+}
+
+/* 标题锚点（hover #） */
+.prose h2,
+.prose h3 {
+  position: relative;
+  scroll-margin-top: 5rem;
+}
+
+.prose .heading-anchor {
+  position: absolute;
+  left: -1.1em;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgb(var(--primary));
+  opacity: 0;
+  text-decoration: none;
+  font-weight: 400;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor {
+  opacity: 0.7;
+}
+
+.prose .heading-anchor:hover {
+  opacity: 1;
+}
+
+/* callout：:::tip / :::warning / :::danger 渲染为 blockquote，按首词区分 */
+.prose blockquote {
+  margin: 1.25rem 0;
+  border-left: 2px solid rgb(var(--primary));
+  background: var(--primary-softer);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 0.75rem 1rem;
+  color: rgb(var(--muted-foreground));
+  font-size: 14px;
+}
+
+.prose blockquote p {
+  margin: 0.25rem 0;
 }
 
 .docs-sidebar {
@@ -978,20 +1103,6 @@ pre {
 
 .prose a:hover {
   text-decoration-color: rgb(var(--primary));
-}
-
-.prose blockquote {
-  margin: 1.25rem 0;
-  border-left: 2px solid rgb(var(--primary));
-  background: var(--primary-softer);
-  border-radius: 0 var(--radius) var(--radius) 0;
-  padding: 0.75rem 1rem;
-  color: rgb(var(--muted-foreground));
-  font-size: 14px;
-}
-
-.prose blockquote p {
-  margin: 0.25rem 0;
 }
 
 .prose table {
