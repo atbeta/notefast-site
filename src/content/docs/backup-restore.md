@@ -77,6 +77,34 @@ docker compose start notefast
 - **写入顺序**：`write staging → fsync(file) → rename → fsync(dir)`，避免崩溃后留下空库 / 残缺库
 - Web **不提供**一键覆盖恢复——这是有意的安全边界，防止误操作把当前库顶掉
 
+## 桌面端（客户端）如何用备份文件恢复
+
+桌面端没有 CLI，恢复的原理与服务器一致：**关掉应用 → 用快照替换数据库文件 → 重新打开**。引擎在应用退出时会优雅停机并关闭 SQLite（数据不处于半写状态），所以替换文件是安全的。
+
+### 1. 定位数据目录
+
+打开 NoteFast →「设置 → 通用与外观 → 数据目录」→「打开数据目录」，直接在访达 / 资源管理器中定位。手工查找时按安装形态区分：
+
+| 形态 | 数据目录 |
+|---|---|
+| macOS / Windows 安装版 | `%APPDATA%/com.notefast.desktop/data`（macOS 在 `~/Library/Application Support/com.notefast.desktop/data`） |
+| Windows 便携版 | `<exe 同目录>/data`（整个文件夹即完整安装） |
+| 自定义 | 设置了 `NOTEFAST_DATA_DIR` 环境变量时以它为准 |
+
+### 2. 恢复
+
+1. **完全退出 NoteFast**（Windows 从托盘退出；macOS ⌘Q），确认进程不在后台
+2. 进入数据目录，把现有 `notefast.db`（连同 `notefast.db-wal` / `notefast.db-shm`，如果存在）**改名或移走**保存——不要直接覆盖删除，这是你的回退余地
+3. 从备份对象（S3 快照，或本地目录备份的 `<目录>/<前缀>snapshots/<恢复点>.db`）把快照文件复制进来，重命名为 `notefast.db`
+4. 重新启动 NoteFast，检查文档与引用完整
+
+> **注意**：快照文件必须是**数据库备份**生成的 `.db`（含 manifest 校验和），不是 Markdown 归档的 `.md` 文件——后者只是正文副本，无法作为库恢复。
+
+
+### 3. 更省事的选择
+
+如果只是想在两台机器间同步，不需要手工搬运文件——配置[多端同步](/docs/sync)后数据自动对齐；桌面端同样可在「设置 → 数据库备份」配置周期快照，日常恢复优先从恢复点列表取最新一份。
+
 ## 验收清单
 
 建议完成一次完整演练再信任这套流程：
